@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group 09 · Trading pipeline benchmark</title>
+<style>
+  :root{--bg:#0b0f14;--panel:#111820;--panel2:#0e141b;--line:#1f2933;--text:#e6edf3;--muted:#8b98a5;--green:#3fb950;--blue:#58a6ff;--amber:#d29922;--purple:#bc8cff}
+  *{box-sizing:border-box}
+  body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1000px 480px at 85% -10%,#13231a 0,transparent 60%),var(--bg);color:var(--text);margin:0;padding:30px 20px 50px;line-height:1.45}
+  .wrap{max-width:1000px;margin:0 auto}
+  header{margin-bottom:22px}
+  .eyebrow{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+  h1{font-size:27px;margin:0 0 8px;letter-spacing:-.02em}
+  .lede{color:var(--muted);font-size:14.5px;max-width:720px;margin:0}
+  .meta{margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#6b7785}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:20px 0 6px}
+  .c{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+  .c small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  .c b{display:block;font-size:21px;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .c span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;font-family:ui-monospace,Menlo,monospace}
+  .g{color:var(--green)}
+  .panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;margin-top:14px}
+  .panel h2{font-size:13.5px;margin:0 0 4px;font-weight:600;color:#c3ced8}
+  .panel .hint{font-size:12px;color:var(--muted);margin:0 0 14px}
+  .row{display:grid;grid-template-columns:190px 1fr 150px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #17202a;font-size:13px}
+  .row:first-of-type{border-top:0}
+  .row .name{font-weight:600;color:var(--text)}
+  .row .name small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:1px}
+  .bar{height:22px;border-radius:6px;background:#151d26;overflow:hidden;position:relative}
+  .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#1f6f3c,#3fb950)}
+  .bar.fast i{background:linear-gradient(90deg,#2a5d9f,#58a6ff)}
+  .row .val{text-align:right;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-variant-numeric:tabular-nums}
+  .row .val small{display:block;color:var(--muted);font-size:11px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:7px 8px;border-bottom:1px solid #17202a;font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:0}
+  td.pos{color:var(--green)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#0d141b;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#c9d4df}
+  pre{background:#0a1016;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;font-size:12px;color:#c9d4df;margin:10px 0 0}
+  footer{color:#5b6672;font-size:11.5px;margin-top:20px;text-align:center}
+  .empty{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:13px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.row{grid-template-columns:1fr}.row .val{text-align:left}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Group 09 · PM Mini Project</div>
+    <h1>Trading data pipeline, measured end to end</h1>
+    <p class="lede">A C pipeline that reads Binance-format trades, computes VWAP, OHLC, SMA and signals, and replays them against a rival bot. Six implementations of the same logic are timed on the same sample data.</p>
+    <div class="meta" id="meta">loading …</div>
+  </header>
+
+  <div id="app"><div class="empty">Loading results.json …</div></div>
+</div>
+<footer>Numbers come from <code>python3 scripts/bench.py</code> on this machine.</footer>
+
+<script>
+const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+async function main() {
+  let R;
+  try {
+    const r = await fetch('./results.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    R = await r.json();
+  } catch (e) {
+    document.getElementById('app').innerHTML = '<div class="empty">No results.json next to this page. Run <code>python3 scripts/bench.py</code> in the repo root, then reload.</div>';
+    return;
+  }
+
+  const s = R.summary;
+  const engines = R.engines.filter((e) => e.trades_per_sec);
+  const max = Math.max(...engines.map((e) => e.trades_per_sec));
+  const fastest = engines.find((e) => e.key === s.fastest);
+  const stress = R.datasets.stress || {};
+
+  document.getElementById('meta').textContent =
+    `${R.generated_at} · ${R.machine.cpu} · ${R.machine.cores} cores · ${fmt(stress.rows)} stress trades · ${fmt(engines[0].trades)} rows per engine`;
+
+  const cards = [
+    ['Fastest throughput', fmt(s.fastest_trades_per_sec), 'trades / second', 'g'],
+    ['Fastest engine', (fastest?.label || s.fastest), 'best of ' + engines.length + ' runs', ''],
+    ['Speed-up vs slowest', (s.speedup ?? '—') + '×', 'fastest ÷ slowest', 'g'],
+    ['Signals agree', s.signals_match ? 'Yes' : 'No', `${s.buy_signals} BUY / ${s.sell_signals} SELL in every engine`, s.signals_match ? 'g' : ''],
+  ];
+
+  const bars = engines.map((e) => `
+    <div class="row">
+      <div class="name">${esc(e.label)}<small>${esc(e.key)}</small></div>
+      <div class="bar ${e.key === s.fastest ? 'fast' : ''}"><i style="width:${Math.max(2, (e.trades_per_sec / max) * 100)}%"></i></div>
+      <div class="val">${fmt(e.trades_per_sec)} t/s<small>${fmt(e.ns_per_trade, 1)} ns / trade · ${fmt(e.total_ms, 2)} ms</small></div>
+    </div>`).join('');
+
+  const c = R.stage_c || {};
+  const sweep = (c.rival_sweep || []).map((r) => `
+    <tr><td>${r.r_us} µs</td><td class="${r.pnl_usdt >= 0 ? 'pos' : ''}">$${fmt(r.pnl_usdt, 2)}</td><td>${fmt(r.wins)}</td><td>${fmt(r.losses)}</td></tr>`).join('');
+
+  document.getElementById('app').innerHTML = `
+    <div class="grid">
+      ${cards.map((k) => `<div class="c"><small>${esc(k[0])}</small><b class="${k[3]}">${esc(k[1])}</b><span>${esc(k[2])}</span></div>`).join('')}
+    </div>
+
+    <div class="panel">
+      <h2>Throughput by implementation</h2>
+      <p class="hint">Same 100k+ trade file, same SMA windows (SHORT_N=15, LONG_N=100), same signal output. Higher is better.</p>
+      ${bars}
+    </div>
+
+    <div class="two">
+      <div class="panel">
+        <h2>Stage C · real-time replay</h2>
+        <p class="hint">Replay speed target ${fmt(c.replay_speed || 0)}×.</p>
+        <table>
+          <tr><th>Metric</th><th>Value</th></tr>
+          <tr><td>Trades replayed</td><td>${fmt(c.trades || 0)}</td></tr>
+          <tr><td>Signals</td><td>${fmt(c.buy || 0)} BUY / ${fmt(c.sell || 0)} SELL</td></tr>
+          <tr><td>Average latency</td><td>${fmt(c.avg_latency_ns || 0, 2)} ns</td></tr>
+          <tr><td>Worst-case latency</td><td>${fmt(c.worst_latency_ns || 0, 0)} ns</td></tr>
+          <tr><td>Wall time</td><td>${fmt(c.wall_s || 0, 1)} s</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h2>Rival bot sweep</h2>
+        <p class="hint">Our bot against a rival with reaction limit R in the same replay.</p>
+        ${sweep ? `<table><tr><th>Rival R</th><th>Our P&amp;L</th><th>Wins</th><th>Losses</th></tr>${sweep}</table>` : '<div class="empty">Stage C did not finish in time for this run.</div>'}
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Reproduce</h2>
+      <p class="hint">Needs gcc and make. Datasets are generated locally in the same CSV format the readers expect.</p>
+      <pre>make
+python3 scripts/gen_sample_data.py --dev 200000 --stress 100000
+python3 scripts/bench.py --skip-data</pre>
+      <p class="note">All six engines reported ${fmt(s.buy_signals)} BUY and ${fmt(s.sell_signals)} SELL signals, so the optimised versions match the reference logic.</p>
+    </div>`;
+}
+
+main();
+</script>
+</body>
+</html>

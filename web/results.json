@@ -1,0 +1,172 @@
+{
+  "generated_at": "2026-12-25 17:17 UTC",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) E-2386G CPU @ 3.50GHz",
+    "cores": 4,
+    "arch": "x86_64",
+    "system": "Linux"
+  },
+  "datasets": {
+    "test20": {
+      "rows": 20,
+      "mb": 0.0
+    },
+    "dev": {
+      "rows": 200000,
+      "mb": 13.0
+    },
+    "stress": {
+      "rows": 100000,
+      "mb": 6.4
+    }
+  },
+  "engines": [
+    {
+      "trades": 100000,
+      "buy": 178,
+      "sell": 179,
+      "total_ns": 88827029,
+      "total_ms": 88.827,
+      "ns_per_trade": 888.27,
+      "trades_per_sec": 1125783.46,
+      "key": "stageA",
+      "label": "Streaming, sscanf reader",
+      "wall_s": 0.09
+    },
+    {
+      "trades": 100000,
+      "buy": 178,
+      "sell": 179,
+      "total_ns": 21442079,
+      "total_ms": 21.442,
+      "ns_per_trade": 214.42,
+      "trades_per_sec": 4663726.87,
+      "key": "stageA_plus",
+      "label": "Streaming, custom fast reader",
+      "wall_s": 0.02
+    },
+    {
+      "trades": 100000,
+      "buy": 178,
+      "sell": 179,
+      "total_ns": 7771753,
+      "total_ms": 7.772,
+      "ns_per_trade": 77.72,
+      "trades_per_sec": 12867109.9,
+      "key": "stageB_naive",
+      "label": "In RAM, naive SMA",
+      "wall_s": 0.02
+    },
+    {
+      "trades": 100000,
+      "buy": 178,
+      "sell": 179,
+      "total_ns": 3126016,
+      "total_ms": 3.126,
+      "ns_per_trade": 31.26,
+      "trades_per_sec": 31989599.54,
+      "key": "stageB_running",
+      "label": "In RAM, running-sum SMA",
+      "wall_s": 0.01
+    },
+    {
+      "trades": 100000,
+      "buy": 178,
+      "sell": 179,
+      "total_ns": 3161012,
+      "total_ms": 3.161,
+      "ns_per_trade": 31.61,
+      "trades_per_sec": 31635438.27,
+      "key": "stageB_fp",
+      "label": "In RAM, fixed-point (long long)",
+      "wall_s": 0.01
+    },
+    {
+      "trades": 100000,
+      "buy": 178,
+      "sell": 179,
+      "total_ns": 6583339,
+      "total_ms": 6.583,
+      "ns_per_trade": 65.83,
+      "trades_per_sec": 15189860.34,
+      "key": "stageB_malloc",
+      "label": "In RAM, exact malloc buffer",
+      "wall_s": 0.02
+    }
+  ],
+  "stage_c": {
+    "trades": 100000,
+    "buy": 178,
+    "sell": 179,
+    "avg_latency_ns": 46.21,
+    "worst_latency_ns": 125700,
+    "rival_sweep": [
+      {
+        "r_us": 0.1,
+        "pnl_usdt": 24578.55,
+        "wins": 356,
+        "losses": 0
+      },
+      {
+        "r_us": 0.5,
+        "pnl_usdt": 24578.55,
+        "wins": 356,
+        "losses": 0
+      },
+      {
+        "r_us": 1.0,
+        "pnl_usdt": 24578.55,
+        "wins": 356,
+        "losses": 0
+      },
+      {
+        "r_us": 2.0,
+        "pnl_usdt": 24578.55,
+        "wins": 356,
+        "losses": 0
+      },
+      {
+        "r_us": 5.0,
+        "pnl_usdt": 24578.55,
+        "wins": 356,
+        "losses": 0
+      },
+      {
+        "r_us": 10.0,
+        "pnl_usdt": 24578.55,
+        "wins": 356,
+        "losses": 0
+      },
+      {
+        "r_us": 20.0,
+        "pnl_usdt": 24578.55,
+        "wins": 356,
+        "losses": 0
+      },
+      {
+        "r_us": 50.0,
+        "pnl_usdt": 24578.55,
+        "wins": 356,
+        "losses": 0
+      },
+      {
+        "r_us": 100.0,
+        "pnl_usdt": 24578.55,
+        "wins": 356,
+        "losses": 0
+      }
+    ],
+    "wall_s": 0.03,
+    "replay_speed": "10000000"
+  },
+  "summary": {
+    "fastest": "stageB_running",
+    "fastest_trades_per_sec": 31989599.54,
+    "slowest": "stageA",
+    "slowest_trades_per_sec": 1125783.46,
+    "speedup": 28.42,
+    "signals_match": true,
+    "buy_signals": 178,
+    "sell_signals": 179
+  }
+}
