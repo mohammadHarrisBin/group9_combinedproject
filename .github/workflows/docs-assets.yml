@@ -12,9 +12,9 @@ jobs:
       - name: Fetch docs assets
         run: |
           set -e
-          if [ -f docs/banner.png ]; then echo "assets already present"; exit 0; fi
           mkdir -p docs/screenshots
-          curl -fsSL --retry 4 --retry-delay 3 -o docs/banner.png "https://tmpfiles.org/dl/1798189771.40b0d016749d0049/wSAsP1hU6h9L/banner.png"
+          curl -fsSL --retry 4 --retry-delay 2 -o docs/banner.png "https://tmpfiles.org/dl/1798190253.8f359387ad217dc1/w6A8PMhzrqkR/banner.png"
+          file docs/banner.png | grep -q "PNG image"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs
